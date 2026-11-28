@@ -35,3 +35,6 @@ Three.js is imported from a CDN, so the 3D visual needs internet access.
 
 UPLOAD PASSWORD (simple front-end gate): PortfolioAziz2026!
 You can change it in script.js by editing UPLOAD_PASSWORD. This is only a casual gate: because the site is static, visitors can inspect the JavaScript and discover it. For real security, use server-side authentication and storage.
+
+PERMANENT CLOUD UPLOAD:
+Read README_SETUP_SUPABASE.txt and run supabase_setup.sql. Configure the project URL + anon/public key in script.js. Create an admin user in Supabase Auth and disable public sign-ups. The site uses Supabase Storage + Database for persistent PDF uploads.
