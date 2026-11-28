@@ -1,526 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#030916" />
-  <meta name="description" content="Mohamed Aziz Zamali — L1 TI5 IT Student at ISET Radès, Developer & Cybersecurity Enthusiast." />
-  <title>Aziz Zamali | Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<meta name="description" content="Portfolio Study Skills de Mohamed Aziz Zamali — activités, compétences et parcours d'apprentissage.">
+<title>Study Skills | Aziz Zamali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Ambient Background Layers -->
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="ambient-glow glow-left" aria-hidden="true"></div>
-  <div class="ambient-glow glow-right" aria-hidden="true"></div>
-  <div class="noise" aria-hidden="true"></div>
-
-  <!-- Top Navigation -->
-  <header class="nav-wrap">
-    <nav class="nav container">
-      <a class="brand" href="#home">
-        <span class="brand-logo" aria-hidden="true">
-          <svg width="34" height="24" viewBox="0 0 42 28" fill="none">
-            <defs>
-              <linearGradient id="azGrad" x1="0" y1="0" x2="42" y2="28" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#19E6FF"/>
-                <stop offset="100%" stop-color="#2979FF"/>
-              </linearGradient>
-            </defs>
-            <path d="M2 25L12.5 3H17.5L22.5 14L17.5 25H13L15.2 19.5H8.8L6.5 25H2ZM10.4 15.5H16.6L14.8 10.5L10.4 15.5Z" fill="url(#azGrad)"/>
-            <path d="M21 3H39.5L27.5 21H39.5V25H20.5L32.5 7H21V3Z" fill="url(#azGrad)"/>
-          </svg>
-        </span>
-        <span class="brand-text">Aziz <b>Zamali</b></span>
-      </a>
-
-      <button class="menu-btn" aria-label="Open navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-
-      <div class="nav-links">
-        <a class="active" href="#home">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-          <span>Home</span>
-        </a>
-        <a href="#skills">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
-          <span>Skills</span>
-        </a>
-        <a href="#projects">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-          <span>Projects</span>
-        </a>
-        <a href="#portfolio">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-          <span>Portfolio</span>
-        </a>
-        <a href="#about">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-          <span>About</span>
-        </a>
-        <a href="#contact">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          <span>Contact</span>
-        </a>
-      </div>
-
-      <div class="nav-actions">
-        <span class="sun-icon" aria-hidden="true">☀</span>
-        <button id="themeToggle" class="theme-toggle" aria-label="Toggle color theme" title="Switch theme">
-          <span class="toggle-star">✦</span>
-          <i class="toggle-knob"></i>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <!-- HERO SECTION (Matching reference visual composition) -->
-    <section id="home" class="hero container">
-      <div class="hero-copy reveal">
-        <div class="status-row">
-          <div class="status-pill">
-            <span class="pulse"></span>
-            <span>L1 TI5 • Tunis, Tunisia</span>
-          </div>
-          <span class="status-beam"></span>
-        </div>
-
-        <h1>
-          Hello, I'm<br>
-          <span class="gradient-hero">Mohamed Aziz Zamali</span>
-        </h1>
-
-        <p class="hero-sub">
-          IT Student <span>•</span> Developer <span>•</span> Cybersecurity Enthusiast
-        </p>
-
-        <p class="hero-desc">
-          Welcome to my portfolio! Explore my skills, projects and journey in the world of technology.
-        </p>
-
-        <div class="hero-actions">
-          <a class="btn primary-glow" href="#projects">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg>
-            <span>Explore My Work</span>
-          </a>
-          <button class="btn glass-btn" id="watchDemoBtn" type="button">
-            <span class="play-ring">▶</span>
-            <span>Watch Demo</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div id="globe" aria-label="Interactive 3D holographic globe on cyber pedestal"></div>
-
-        <!-- 4 Holographic Orbiting Glass Tiles matching reference -->
-        <a href="#skills" class="holo-tile tile-code" title="Programming & Code">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="14" y1="4" x2="10" y2="20"/></svg>
-        </a>
-        <a href="#skills" class="holo-tile tile-shield" title="Cybersecurity">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9.5" y="10" width="5" height="4.5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></svg>
-        </a>
-        <a href="#projects" class="holo-tile tile-laptop" title="Software & Web Development">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-        </a>
-        <a href="#portfolio" class="holo-tile tile-chart" title="Growth & Analytics">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
-        </a>
-
-        <div class="pedestal-floor-glow" aria-hidden="true"></div>
-      </div>
-    </section>
-
-    <!-- 4 FEATURE PILLAR CARDS (Exact match to reference row) -->
-    <section class="quick-cards container reveal">
-      <a href="#projects" class="quick-card">
-        <div class="q-icon-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><line x1="2" y1="20" x2="22" y2="20"/></svg>
-        </div>
-        <div class="q-copy">
-          <strong>Development</strong>
-          <small>C++ • Web • Software</small>
-        </div>
-        <span class="arrow-pill">→</span>
-      </a>
-
-      <a href="#skills" class="quick-card">
-        <div class="q-icon-box cyan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9.5" y="10" width="5" height="4.5" rx="1"/><path d="M10.5 10V8.5a1.5 1.5 0 0 1 3 0V10"/></svg>
-        </div>
-        <div class="q-copy">
-          <strong>Cybersecurity</strong>
-          <small>Security • QCM • Awareness</small>
-        </div>
-        <span class="arrow-pill">→</span>
-      </a>
-
-      <a href="#portfolio" class="quick-card">
-        <div class="q-icon-box">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div class="q-copy">
-          <strong>Collaboration</strong>
-          <small>Teamwork • Projects</small>
-        </div>
-        <span class="arrow-pill">→</span>
-      </a>
-
-      <a href="#about" class="quick-card">
-        <div class="q-icon-box cyan">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        </div>
-        <div class="q-copy">
-          <strong>Learning</strong>
-          <small>Always improving</small>
-        </div>
-        <span class="arrow-pill">→</span>
-      </a>
-    </section>
-
-    <!-- ABOUT + SKILLS SHOWCASE ROW (Matches lower showcase in reference) -->
-    <section id="about" class="about-showcase container section">
-      <div class="about-visual-card reveal">
-        <div class="workspace-frame">
-          <div class="workspace-screen">
-            <div class="neon-sign">DREAM<br>CODE<br>ACHIEVE</div>
-            <div class="code-monitors">
-              <div class="monitor left-mon">
-                <div class="mon-bar"><span></span><span></span><span></span></div>
-                <pre><code><span class="c-kw">#include</span> &lt;iostream&gt;
-<span class="c-kw">class</span> <span class="c-ty">SecureVault</span> {
-  <span class="c-kw">public:</span>
-    <span class="c-fn">hashSHA256</span>();
-    <span class="c-fn">verifyNode</span>();
-};</code></pre>
-              </div>
-              <div class="monitor right-mon">
-                <div class="mon-bar"><span></span><span></span><span></span></div>
-                <pre><code><span class="c-kw">const</span> sys = <span class="c-fn">initGlobe</span>({
-  mode: <span class="c-st">'cyber'</span>,
-  node: <span class="c-st">'L1-TI5'</span>,
-  status: <span class="c-ok">200</span>
-});</code></pre>
-              </div>
-            </div>
-            <div class="desk-glow"></div>
-          </div>
-          <img class="ref-thumb" src="assets/hero-reference.png" alt="Futuristic cyber workspace inspiration" loading="lazy">
-        </div>
-      </div>
-
-      <div class="about-center reveal">
-        <div class="section-kicker"><span></span> About Me</div>
-        <h2>A Passion for <span class="cyan-highlight">Technology</span></h2>
-        <p>
-          I'm Mohamed Aziz Zamali, a L1 TI5 student at ISET Radès, passionate about programming, cybersecurity and innovative technologies.
-        </p>
-
-        <div class="stats-row">
-          <div class="stat-item">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-            </div>
-            <div>
-              <b>L1 TI5</b>
-              <small>Student</small>
-            </div>
-          </div>
-
-          <div class="stat-item">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-            </div>
-            <div>
-              <b>5+</b>
-              <small>Projects</small>
-            </div>
-          </div>
-
-          <div class="stat-item">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-            </div>
-            <div>
-              <b>5+</b>
-              <small>Skills</small>
-            </div>
-          </div>
-        </div>
-
-        <a class="btn outline-pill" href="#portfolio">
-          <span>Learn More</span>
-          <span>→</span>
-        </a>
-      </div>
-
-      <div class="about-skills-panel reveal">
-        <div class="section-kicker"><span></span> My Skills</div>
-        <div class="mini-skill-tiles">
-          <a href="#skills" class="mini-tile">
-            <div class="badge-cpp">C++</div>
-            <span>C++</span>
-          </a>
-          <a href="#skills" class="mini-tile">
-            <div class="badge-js">JS</div>
-            <span>JavaScript</span>
-          </a>
-          <a href="#skills" class="mini-tile">
-            <div class="badge-py">Py</div>
-            <span>Python</span>
-          </a>
-          <a href="#skills" class="mini-tile">
-            <div class="badge-web">5</div>
-            <span>Web Dev</span>
-          </a>
-          <a href="#skills" class="mini-tile">
-            <div class="badge-sec">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9.5" y="10" width="5" height="4.5" rx="1"/></svg>
-            </div>
-            <span>Cybersecurity</span>
-          </a>
-        </div>
-
-        <div class="skill-progress-track" aria-hidden="true">
-          <div class="skill-progress-bar"></div>
-        </div>
-
-        <blockquote class="quote-card">
-          <span class="quote-mark">“</span>
-          <p>Keep learning, keep building, keep going...”</p>
-          <footer>— Aziz Zamali</footer>
-        </blockquote>
-      </div>
-    </section>
-
-    <!-- FULL SKILLS & TOOLBOX -->
-    <section id="skills" class="section container">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-kicker"><span></span> WHAT I WORK WITH</div>
-          <h2>Skills & <span class="gradient">Toolbox</span></h2>
-        </div>
-        <p>Skills grow through hands-on practice.<br>Core languages, web stacks, and security labs I build with.</p>
-      </div>
-      <div class="skills-grid">
-        <article class="skill-card reveal">
-          <div class="skill-icon cpp">C++</div>
-          <h3>Systems & Algorithms</h3>
-          <p>C · C++ · Dynamic Memory · Data Structures · OOP Architecture</p>
-          <div class="skill-tags"><span>Algorithms</span><span>Binary Files</span><span>CLI Tools</span></div>
-        </article>
-        <article class="skill-card reveal">
-          <div class="skill-icon js">JS</div>
-          <h3>Web Development</h3>
-          <p>HTML5 · CSS3 · Modern JavaScript · Three.js · Interactive UI</p>
-          <div class="skill-tags"><span>Responsive</span><span>3D WebGL</span><span>DOM</span></div>
-        </article>
-        <article class="skill-card reveal">
-          <div class="skill-icon py">Py</div>
-          <h3>Scripting & DevOps</h3>
-          <p>Python · Linux / Kali CLI · Git & GitHub · Netlify Deployment</p>
-          <div class="skill-tags"><span>Linux</span><span>Automation</span><span>Git</span></div>
-        </article>
-        <article class="skill-card reveal">
-          <div class="skill-icon sec">🛡</div>
-          <h3>Cybersecurity</h3>
-          <p>Network Analysis · Threat Logging · Hashing & Integrity · CTF Wargames</p>
-          <div class="skill-tags"><span>Nmap</span><span>OverTheWire</span><span>Security+</span></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- PROJECTS IN MY LAB -->
-    <section id="projects" class="section container">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-kicker"><span></span> SELECTED WORK</div>
-          <h2>Projects in my <span class="gradient">Lab</span></h2>
-        </div>
-        <p>Personal builds, multiplayer web apps, and security utilities.<br>Explore source repositories below.</p>
-      </div>
-      <div class="projects-grid">
-        <article class="project-card reveal">
-          <div class="project-top project-world">
-            <span class="project-symbol">◎</span>
-            <span class="project-type">WEB / JAVASCRIPT</span>
-          </div>
-          <div class="project-body">
-            <h3>Explore the World</h3>
-            <p>Interactive world continent explorer and flag quiz challenge with dynamic map data.</p>
-            <div class="skill-tags"><span>HTML5</span><span>CSS3</span><span>JavaScript</span></div>
-            <a class="text-link" href="https://github.com/AzizZamali/projetDevWeb" target="_blank" rel="noreferrer">View repository ↗</a>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top project-arena">
-            <span class="project-symbol">⌁</span>
-            <span class="project-type">MULTIPLAYER / CYBER</span>
-          </div>
-          <div class="project-body">
-            <h3>CyberArena QCM</h3>
-            <p>Real-time multiplayer cybersecurity quiz arena with 15-second speed rounds, live leaderboard, and admin controls.</p>
-            <div class="skill-tags"><span>WebSockets</span><span>Node.js</span><span>Security QCM</span></div>
-            <a class="text-link" href="https://github.com/AzizZamali/cybersecurity-multiplayer" target="_blank" rel="noreferrer">View repository ↗</a>
-          </div>
-        </article>
-
-        <article class="project-card reveal">
-          <div class="project-top project-vault">
-            <span class="project-symbol">▣</span>
-            <span class="project-type">C++ / SECURITY</span>
-          </div>
-          <div class="project-body">
-            <h3>SecureFileVault</h3>
-            <p>Multi-file C++ student & record management system with custom binary password hashing and file persistence.</p>
-            <div class="skill-tags"><span>C++</span><span>OOP</span><span>Binary Hashing</span></div>
-            <a class="text-link" href="https://github.com/AzizZamali" target="_blank" rel="noreferrer">GitHub profile ↗</a>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- COURSE PORTFOLIO -->
-    <section id="portfolio" class="section container">
-      <div class="section-head reveal">
-        <div>
-          <div class="section-kicker"><span></span> COURSE PORTFOLIO • L1 TI5</div>
-          <h2>Activities & <span class="gradient">Evidence</span></h2>
-        </div>
-        <p>Filter coursework competencies or log new<br>completed lab activities directly in the browser.</p>
-      </div>
-
-      <div class="portfolio-tools">
-        <div class="filters" id="filters">
-          <button class="filter active" data-filter="all">All activities</button>
-          <button class="filter" data-filter="digital">Digital skills</button>
-          <button class="filter" data-filter="team">Collaboration</button>
-          <button class="filter" data-filter="media">Media</button>
-          <button class="filter" data-filter="method">Methodology</button>
-        </div>
-        <button class="btn small glass-btn" id="addActivity">＋ Add activity</button>
-      </div>
-
-      <div class="activity-grid" id="activityGrid">
-        <article class="activity-card reveal" data-category="media">
-          <span class="activity-number">ACTIVITY 01</span>
-          <span class="activity-category">MEDIA / VIDEO & VISUALS</span>
-          <h3>ISET Radès Promotional Video & UI Assets</h3>
-          <p>Produced a 90-second presentation video in DaVinci Resolve Studio with voice-over EQ/compression and designed custom holographic web assets.</p>
-          <div class="activity-proof">✓ Completed • DaVinci Resolve & Web UI</div>
-        </article>
-
-        <article class="activity-card reveal" data-category="team">
-          <span class="activity-number">ACTIVITY 02</span>
-          <span class="activity-category">COLLABORATION</span>
-          <h3>Team Algorithmique & Databases Project</h3>
-          <p>Collaborated on structured problem solving, relational modeling, and shared code repositories across L1 TI5 coursework.</p>
-          <div class="activity-proof">✓ Completed • Team Repository & Deliverables</div>
-        </article>
-
-        <article class="activity-card reveal" data-category="digital">
-          <span class="activity-number">ACTIVITY 03</span>
-          <span class="activity-category">DIGITAL SKILLS</span>
-          <h3>Interactive Web Portfolio & 3D Three.js Scene</h3>
-          <p>Engineered a responsive portfolio deployed on Netlify featuring real-time WebGL shaders, orbital rings, and theme switching.</p>
-          <div class="activity-proof">✓ Live • HTML / CSS / Three.js</div>
-        </article>
-
-        <article class="activity-card reveal" data-category="method">
-          <span class="activity-number">ACTIVITY 04</span>
-          <span class="activity-category">METHODOLOGY & SECURITY</span>
-          <h3>Linux CLI & OverTheWire Bandit Labs</h3>
-          <p>Practiced systematic troubleshooting, shell scripting, TLS inspection, and port analysis across Kali Linux and wargame challenges.</p>
-          <div class="activity-proof">✓ Completed • Levels 12–20 & Linux CLI</div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CONTACT -->
-    <section id="contact" class="section container contact">
-      <div class="contact-box reveal">
-        <div>
-          <div class="section-kicker"><span></span> GET IN TOUCH</div>
-          <h2>Let's <span class="gradient">connect.</span></h2>
-          <p>Have a project idea, cybersecurity challenge, or want to collaborate on a build?</p>
-        </div>
-        <div class="contact-links">
-          <a class="btn primary-glow" href="https://github.com/AzizZamali" target="_blank" rel="noreferrer">GitHub Profile ↗</a>
-          <a class="btn glass-btn" href="mailto:aziz.zamali@example.com">Send Email ↗</a>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="container footer">
-    <a class="brand small-brand" href="#home">
-      <span class="brand-mark">AZ</span>
-      <span>Aziz <b>Zamali</b></span>
-    </a>
-    <span>L1 TI5 • ISET Radès • Built with Three.js & Curiosity · 2026</span>
-    <a class="back-top-btn" href="#home" aria-label="Back to top">↑</a>
-  </footer>
-
-  <!-- Watch Demo Modal -->
-  <dialog id="demoDialog">
-    <div class="dialog-inner">
-      <button class="dialog-close" id="closeDemo" aria-label="Close">×</button>
-      <div class="section-kicker"><span></span> INTERACTIVE PREVIEW</div>
-      <h2>Portfolio & 3D Engine <span class="cyan-highlight">Showcase</span></h2>
-      <p class="demo-lead">Drag your cursor across the holographic globe in the hero section to tilt the orbital rings, or explore the highlighted builds below:</p>
-      <div class="demo-highlights">
-        <div class="demo-item">
-          <strong>01. Holographic Three.js Globe</strong>
-          <span>Custom continent point-cloud, latitude lattice, 3 inclined energy orbits, and multi-tier glowing cyber pedestal.</span>
-        </div>
-        <div class="demo-item">
-          <strong>02. CyberArena Multiplayer QCM</strong>
-          <span>Live 15-second timed cybersecurity rounds with instant scoring and shared leaderboard.</span>
-        </div>
-        <div class="demo-item">
-          <strong>03. SecureFileVault (C++)</strong>
-          <span>Object-oriented binary file storage with custom password hashing and integrity verification.</span>
-        </div>
-      </div>
-      <div class="demo-actions">
-        <a class="btn primary-glow" href="#projects" id="demoExploreLink">Jump to Projects →</a>
-      </div>
-    </div>
-  </dialog>
-
-  <!-- Add Activity Modal -->
-  <dialog id="activityDialog">
-    <form method="dialog" id="activityForm">
-      <button class="dialog-close" type="button" id="closeActivity" aria-label="Close">×</button>
-      <div class="section-kicker"><span></span> NEW ENTRY</div>
-      <h2>Add a portfolio activity</h2>
-      <label>Activity title
-        <input name="title" required placeholder="e.g. Création d'un site web">
-      </label>
-      <label>Competency / category
-        <select name="category">
-          <option value="digital">Digital skills</option>
-          <option value="team">Collaboration</option>
-          <option value="media">Media</option>
-          <option value="method">Methodology</option>
-        </select>
-      </label>
-      <label>Short description
-        <textarea name="description" required placeholder="What did you do? What did you learn?"></textarea>
-      </label>
-      <label>Evidence link (optional)
-        <input name="link" placeholder="Paste a Google Drive / GitHub / website link">
-      </label>
-      <button class="btn primary-glow" type="submit">Add activity</button>
-    </form>
-  </dialog>
-
-  <script type="module" src="script.js"></script>
+<div class="grain"></div>
+<header class="topbar">
+ <nav class="nav shell">
+  <a class="logo" href="#home"><span class="logo-glyph">S<span>.</span></span><span>STUDY<span class="cyan">SKILLS</span></span></a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  <div class="navlinks" id="navlinks"><a href="#home" class="active">Accueil</a><a href="#activities">Activités</a><a href="#journey">Parcours</a><a href="#skills">Compétences</a><a href="#about">À propos</a></div>
+  <button id="theme" class="theme" title="Changer de thème">☼ <span class="switch"><i></i></span></button>
+ </nav>
+</header>
+<main>
+<section class="hero shell" id="home">
+ <div class="hero-copy reveal">
+  <div class="pill"><span class="live"></span> PORTFOLIO NUMÉRIQUE · L1 TI</div>
+  <div class="micro">STUDY SKILLS / LEARNING ARCHIVE</div>
+  <h1>My learning<br><span class="gradient">journey.</span></h1>
+  <p class="hero-sub">Un espace pour apprendre, évoluer et garder une trace.</p>
+  <p class="hero-desc">Bienvenue dans mon portfolio Study Skills. Découvrez mes activités, mes expériences, les compétences développées et mon évolution tout au long du semestre.</p>
+  <div class="hero-actions"><a class="btn main-btn" href="#activities">Explorer les activités <span>↗</span></a><a class="btn outline" href="#about">À propos de moi</a></div>
+  <div class="hero-meta"><span>01 <small>SEMESTRE</small></span><span class="meta-line"></span><span>8 <small>DOCUMENTS À EXPLORER</small></span></div>
+ </div>
+ <div class="scene-wrap">
+  <div class="scene-badge badge-a"><span class="badge-icon">✦</span><span>Learning mode<br><b>Always on</b></span></div>
+  <div id="three-scene" aria-label="Illustration 3D interactive d'un livre numérique"></div>
+  <div class="scene-badge badge-b"><span class="badge-icon">⌁</span><span>Knowledge<br><b>In progress</b></span></div>
+  <div class="scene-label">INTERACTIVE LEARNING SPACE <span>●</span></div>
+ </div>
+</section>
+<section class="quick shell reveal">
+ <a href="#activities" class="quick-tile"><span class="tile-icon">▤</span><span><b>Activités</b><small>Documents & travaux</small></span><span class="tile-arrow">↗</span></a>
+ <a href="#journey" class="quick-tile"><span class="tile-icon">⌁</span><span><b>Parcours</b><small>Étapes du semestre</small></span><span class="tile-arrow">↗</span></a>
+ <a href="#skills" class="quick-tile"><span class="tile-icon">✧</span><span><b>Compétences</b><small>Acquis & méthodes</small></span><span class="tile-arrow">↗</span></a>
+ <a href="#about" class="quick-tile"><span class="tile-icon">◉</span><span><b>Profil</b><small>Qui suis-je ?</small></span><span class="tile-arrow">↗</span></a>
+</section>
+<section class="section shell" id="activities">
+ <div class="section-heading reveal"><div><div class="overline"><i></i> DOCUMENTS & TRAVAUX</div><h2>Mes <span class="gradient">activités</span></h2><p class="section-desc">Retrouvez les activités réalisées durant le cours Study Skills. Sélectionnez une carte pour consulter le document associé.</p></div><div class="count"><strong>08</strong><small>ACTIVITÉS</small></div></div>
+ <div class="activity-controls reveal"><div class="filters"><button class="filter active" data-filter="all">Tout afficher</button><button class="filter" data-filter="organisation">Organisation</button><button class="filter" data-filter="recherche">Recherche</button><button class="filter" data-filter="orientation">Orientation</button><button class="filter" data-filter="projet">Projet</button></div><label class="upload-btn">＋ Ajouter mes PDF<input type="file" id="pdfUpload" accept="application/pdf" multiple hidden></label></div>
+ <div class="cards" id="cards">
+  <article class="activity reveal" data-category="orientation" data-doc="Activite1EtudedecasAzizZamali.pdf" data-title="Étude de cas"><div class="card-top"><span class="card-number">ACT. 01</span><span class="card-type">ÉTUDE / ANALYSE</span><div class="doc-graphic"><span>PDF</span><i>▤</i></div></div><div class="card-content"><h3>Étude de cas</h3><p>Une activité d'analyse et de réflexion autour d'une situation proposée.</p><div class="card-bottom"><span class="category">Orientation & réflexion</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="organisation" data-doc="Activite2Defi7joursAzizZamali.pdf" data-title="Défi 7 jours"><div class="card-top aqua"><span class="card-number">ACT. 02</span><span class="card-type">DÉFI / HABITUDES</span><div class="doc-graphic"><span>PDF</span><i>◷</i></div></div><div class="card-content"><h3>Défi 7 jours</h3><p>Un défi personnel pour expérimenter une habitude et observer ses effets.</p><div class="card-bottom"><span class="category">Organisation personnelle</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="projet" data-doc="Activité ST4.pdf" data-title="Activité ST4"><div class="card-top purple"><span class="card-number">ST. 04</span><span class="card-type">ACTIVITÉ / PROJET</span><div class="doc-graphic"><span>PDF</span><i>✧</i></div></div><div class="card-content"><h3>Activité ST4</h3><p>Document de travail associé à la quatrième séquence de Study Skills.</p><div class="card-bottom"><span class="category">Activité de cours</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="orientation" data-doc="decouverteIsetRades.pdf" data-title="Découverte de l'ISET Radès"><div class="card-top blue"><span class="card-number">ACT. 04</span><span class="card-type">DÉCOUVERTE / CAMPUS</span><div class="doc-graphic"><span>PDF</span><i>⌂</i></div></div><div class="card-content"><h3>Découverte de l'ISET Radès</h3><p>Découverte de l'établissement, de son environnement et de la vie universitaire.</p><div class="card-bottom"><span class="category">Orientation universitaire</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="projet" data-doc="Portfolio ST1 .pdf" data-title="Portfolio ST1"><div class="card-top pink"><span class="card-number">ST. 01</span><span class="card-type">PORTFOLIO / PRÉSENTATION</span><div class="doc-graphic"><span>PDF</span><i>▣</i></div></div><div class="card-content"><h3>Portfolio ST1</h3><p>Un premier travail de présentation et de construction de portfolio.</p><div class="card-bottom"><span class="category">Présentation & portfolio</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="projet" data-doc="SOFTWARE DEVELOPMENT (Soft Dev).pdf" data-title="Software Development"><div class="card-top orange"><span class="card-number">PROJET</span><span class="card-type">SOFTWARE / PARCOURS</span><div class="doc-graphic"><span>PDF</span><i>⌘</i></div></div><div class="card-content"><h3>Software Development</h3><p>Exploration du parcours et des éléments du programme Software Development.</p><div class="card-bottom"><span class="category">Projet & développement</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="organisation" data-doc="ST2GestionTemps.pdf" data-title="Gestion du temps"><div class="card-top green"><span class="card-number">ST. 02</span><span class="card-type">TIME MANAGEMENT</span><div class="doc-graphic"><span>PDF</span><i>◴</i></div></div><div class="card-content"><h3>Gestion du temps</h3><p>Activité consacrée à l'organisation, aux priorités et à la gestion du temps.</p><div class="card-bottom"><span class="category">Organisation personnelle</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="recherche" data-doc="ST3_1 Recherche d'informations.pdf" data-title="Recherche d'informations"><div class="card-top cyan"><span class="card-number">ST. 03</span><span class="card-type">RESEARCH / SOURCES</span><div class="doc-graphic"><span>PDF</span><i>⌕</i></div></div><div class="card-content"><h3>Recherche d'informations</h3><p>Formuler une question, trouver des sources fiables, les comparer et restituer les résultats.</p><div class="card-bottom"><span class="category">Recherche & information</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+ </div>
+ <p class="helper">Les cartes sont prêtes. Place les fichiers PDF dans le dossier <code>documents/</code> avec les noms indiqués dans le fichier README, ou utilise « Ajouter mes PDF » pour les ouvrir temporairement depuis ton ordinateur.</p>
+</section>
+<section class="section shell" id="journey">
+ <div class="section-heading reveal"><div><div class="overline"><i></i> PROGRESSION</div><h2>Learning <span class="gradient">journey</span></h2><p class="section-desc">Un parcours qui évolue à travers les activités, la réflexion et la pratique.</p></div></div>
+ <div class="timeline reveal"><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">ÉTAPE 01</div><h3>Découvrir & s'adapter</h3><p>Explorer l'environnement universitaire, comprendre les attentes et commencer à construire ses repères.</p></div><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">ÉTAPE 02</div><h3>Organiser son travail</h3><p>Expérimenter des méthodes de gestion du temps et des habitudes d'apprentissage.</p></div><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">ÉTAPE 03</div><h3>Rechercher & analyser</h3><p>Développer une démarche de recherche, sélectionner des sources et comparer les informations.</p></div><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">ÉTAPE 04</div><h3>Construire & réfléchir</h3><p>Présenter ses travaux, observer ses progrès et identifier les prochaines compétences à développer.</p></div></div>
+</section>
+<section class="section shell" id="skills">
+ <div class="section-heading reveal"><div><div class="overline"><i></i> ACQUIS DU SEMESTRE</div><h2>Compétences en <span class="gradient">évolution</span></h2><p class="section-desc">Les méthodes et compétences travaillées au fil des activités.</p></div></div>
+ <div class="skills"><div class="skill"><div class="skill-symbol">⌕</div><h3>Recherche d'information</h3><p>Formuler une question, utiliser des mots-clés et identifier des sources pertinentes.</p></div><div class="skill"><div class="skill-symbol">◷</div><h3>Gestion du temps</h3><p>Planifier les tâches, gérer les priorités et organiser son travail.</p></div><div class="skill"><div class="skill-symbol">◎</div><h3>Autonomie</h3><p>Prendre des initiatives, expérimenter et réfléchir à ses méthodes d'apprentissage.</p></div><div class="skill"><div class="skill-symbol">✧</div><h3>Communication</h3><p>Présenter des idées et partager des résultats de manière structurée.</p></div></div>
+</section>
+<section class="section shell" id="about">
+ <div class="about-panel reveal"><div class="about-left"><div class="overline"><i></i> À PROPOS</div><h2>Hi, I'm <span class="gradient">Aziz.</span></h2><p>Mohamed Aziz Zamali — étudiant en première année Technologies de l'Informatique à l'ISET Radès.</p><p>Ce portfolio rassemble les activités de Study Skills et retrace mon parcours d'apprentissage. Il reflète les efforts réalisés, les méthodes découvertes et les compétences que je continue à développer.</p><div class="about-tags"><span>Étudiant L1 TI</span><span>Curieux</span><span>En progression</span></div></div><div class="about-orb"><div class="orb-inner">AZ<span>✦</span></div><div class="orb-ring"></div><div class="orb-ring r2"></div></div></div>
+</section>
+<section class="section shell" id="reflection">
+ <div class="reflection reveal"><div class="overline"><i></i> BILAN PERSONNEL</div><h2>Learn. Reflect. <span class="gradient">Grow.</span></h2><p>Chaque activité est une occasion de mieux me connaître, d'améliorer ma façon de travailler et de développer de nouvelles compétences. Ce portfolio représente une étape de mon parcours — et un point de départ pour la suite.</p><div class="reflection-line"></div><span class="reflection-foot">MY SEMESTER · MY PROGRESS · MY NEXT STEP</span></div>
+</section>
+</main>
+<footer class="footer shell"><a class="logo" href="#home"><span class="logo-glyph">S<span>.</span></span><span>STUDY<span class="cyan">SKILLS</span></span></a><span>Portfolio numérique · Mohamed Aziz Zamali</span><a href="#home">Retour en haut ↑</a></footer>
+<div class="pdf-modal" id="pdfModal"><div class="modal-box"><div class="modal-head"><div><span class="overline"><i></i> DOCUMENT</span><h3 id="modalTitle">PDF</h3></div><div class="modal-actions"><a id="downloadLink" class="btn mini" download>Télécharger ↓</a><button id="closeModal" class="close">×</button></div></div><div class="pdf-stage"><iframe id="pdfFrame" title="Aperçu PDF"></iframe><div id="missing" class="missing"><div class="missing-icon">▤</div><h3>Document PDF non ajouté</h3><p>Ajoute ce fichier dans le dossier <code>documents/</code> puis republie le site, ou importe-le avec le bouton de la page.</p><button id="pickPdf" class="btn main-btn">Choisir un PDF</button></div></div></div></div>
+<script type="module" src="script.js"></script>
 </body>
 </html>

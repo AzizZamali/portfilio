@@ -1,25 +1,34 @@
-AZIZ ZAMALI PORTFOLIO — ENHANCED EDITION (MATCHING REFERENCE + THREE.JS)
+STUDY SKILLS PORTFOLIO — Netlify Ready
 
-Files:
-- index.html
-- style.css
-- script.js
-- assets/hero-reference.png
+This is a designed interactive portfolio website for Study Skills, using HTML/CSS/JavaScript and Three.js.
 
-Key Enhancements:
-1. Visual Design & Layout Matched to Reference:
-   - Custom AZ gradient SVG logo + icon-equipped pill navigation bar with glowing active state.
-   - Hero section featuring the "L1 TI5 • Tunis, Tunisia" status pill with light beam, vibrant blue-to-cyan gradient headline, and "Explore My Work" + "Watch Demo" actions.
-   - 4 Holographic glass tiles (Code, Security Shield, Laptop, Growth Chart) orbiting the 3D globe.
-   - 4 Feature pillar cards (Development, Cybersecurity, Collaboration, Learning) with rounded arrow buttons.
-   - 3-Column About & Skills Showcase with "DREAM CODE ACHIEVE" dual-monitor workspace visual, L1 TI5 / 5+ Projects / 5+ Skills stats, C++/JS/Python/Web Dev/Cybersecurity skill badges, progress bar, and quote card.
-   - Dynamic background canvas rendering floating translucent cyber cubes and luminous bottom wireframe waves.
+Included:
+- Futuristic dark/cyan design, responsive
+- 3D floating book + orbital rings + particles
+- Activity cards and category filters
+- PDF viewer modal and download button
+- PDF picker to preview local PDFs temporarily in browser
+- Learning Journey, Skills, About, Reflection sections
+- Dark/light mode and mobile menu
 
-2. Upgraded Three.js 3D Hero Scene:
-   - Holographic Earth with procedural continent point-cloud, glowing city nodes, and custom Fresnel atmospheric rim shader.
-   - Inclined orbital rings with animated glowing data pulse beads.
-   - Multi-tiered cyber pedestal base with neon cyan/blue energy rings and upward projection beam.
-   - Interactive drag-to-rotate and cursor-reactive tilt.
+IMPORTANT PDFS:
+The uploaded archive was RAR5 and could not be extracted in this environment. The activity cards are created based on the filenames visible in the archive. For permanent hosting, copy your 8 PDFs into the `documents` folder using the exact names below:
 
-Deploy on Netlify:
-- Extract the ZIP and drag-and-drop the folder onto Netlify Drop (or push to GitHub).
+1. Activite1EtudedecasAzizZamali.pdf
+2. Activite2Defi7joursAzizZamali.pdf
+3. Activité ST4.pdf
+4. decouverteIsetRades.pdf
+5. Portfolio ST1 .pdf
+6. SOFTWARE DEVELOPMENT (Soft Dev).pdf
+7. ST2GestionTemps.pdf
+8. ST3_1 Recherche d'informations.pdf
+
+For preview before adding PDFs, use the “Ajouter mes PDF” button and select them from your computer. This only makes them available in the current browser session, it does not upload them to Netlify.
+
+Deployment:
+1. Extract this ZIP.
+2. Add your PDFs to the documents/ folder.
+3. Deploy the full folder (index.html at its root) to Netlify Drop, or connect it to GitHub.
+4. Confirm the PDFs load after deployment.
+
+Three.js is imported from a CDN, so the 3D visual needs internet access.
