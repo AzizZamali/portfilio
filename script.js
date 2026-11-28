@@ -34,9 +34,9 @@ document.querySelectorAll('.filter').forEach(btn=>btn.onclick=()=>{document.quer
 // modal PDF
 const modal=document.querySelector('#pdfModal'),frame=document.querySelector('#pdfFrame'),missing=document.querySelector('#missing'),title=document.querySelector('#modalTitle'),dl=document.querySelector('#downloadLink');
 let currentObjectUrl=null;const fileMap=new Map();
-function showPdf(docName,activityTitle,cloudUrl=null){
+function showPdf(docName,activityTitle){
  title.textContent=activityTitle;modal.classList.add('open');document.body.style.overflow='hidden';
- const local=fileMap.get(docName);const url=cloudUrl||local||('documents/'+encodeURIComponent(docName).replace(/%20/g,' '));
+ const local=fileMap.get(docName);const url=local||('documents/'+encodeURIComponent(docName).replace(/%20/g,' '));
  frame.src=url;frame.style.display='block';missing.classList.add('loaded');dl.href=url;dl.download=docName;
  frame.onerror=()=>{frame.style.display='none';missing.classList.remove('loaded')};
  // Local path may not exist; iframe browser won't fire reliable error. fallback timer checks availability.
@@ -46,53 +46,15 @@ document.querySelectorAll('.open-doc').forEach(btn=>btn.onclick=()=>{const card=
 function closeModal(){modal.classList.remove('open');document.body.style.overflow='';frame.src='about:blank';}
 document.querySelector('#closeModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 const pdfInput=document.querySelector('#pdfUpload');
-// Supabase persistence: configure URL and anon key below after creating your project.
-const SUPABASE_URL='YOUR_SUPABASE_PROJECT_URL';
-const SUPABASE_ANON_KEY='YOUR_SUPABASE_ANON_KEY';
-const SUPABASE_BUCKET='portfolio-pdfs';
-let supabase=null, adminSession=null;
-const cloudDocs=[];
-const cloudReady=SUPABASE_URL.startsWith('https://') && !SUPABASE_URL.includes('YOUR_') && !SUPABASE_ANON_KEY.includes('YOUR_');
-if(cloudReady && window.supabase){supabase=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);}
-function safeText(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function addCloudCard(doc){
- const existing=document.querySelector(`[data-cloud-id="${CSS.escape(doc.id)}"]`);
- if(existing){if(adminSession&&!existing.querySelector('.cloud-delete')){const del=document.createElement('button');del.className='btn mini cloud-delete';del.textContent='Supprimer';del.style.marginTop='10px';del.onclick=()=>deleteCloudDoc(doc);existing.querySelector('.card-content').append(del);}return;}
- const cardEl=document.createElement('article');cardEl.className='activity reveal shown';cardEl.dataset.category=doc.category||'projet';cardEl.dataset.cloudId=doc.id;cardEl.dataset.title=doc.title;
- cardEl.innerHTML=`<div class="card-top"><span class="card-number">CLOUD</span><span class="card-type">DOCUMENT PDF</span><div class="doc-graphic"><span>PDF</span><i>▤</i></div></div><div class="card-content"><h3>${safeText(doc.title)}</h3><p>${safeText(doc.description||'Document ajouté au portfolio.')}</p><div class="card-bottom"><span class="category">${safeText(doc.category||'Document personnel')}</span><button class="open-doc">Consulter <b>↗</b></button></div></div>`;
- cardEl.querySelector('.open-doc').onclick=()=>showPdf(doc.file_name,doc.title,doc.public_url);
- if(adminSession){const del=document.createElement('button');del.className='btn mini cloud-delete';del.textContent='Supprimer';del.style.marginTop='10px';del.onclick=()=>deleteCloudDoc(doc);cardEl.querySelector('.card-content').append(del);}
- document.querySelector('#cards').prepend(cardEl);
-}
-async function loadCloudDocs(){if(!supabase)return;const {data,error}=await supabase.from('portfolio_documents').select('*').order('created_at',{ascending:false});if(error){console.warn('Supabase:',error.message);return;}data.forEach(addCloudCard);}
-async function adminLogin(){
- if(!supabase){alert('Supabase n’est pas encore configuré. Consulte README_SETUP_SUPABASE.txt.');return false;}
- if(adminSession){return true;}
- const email=prompt('Email administrateur Supabase :');if(!email)return false;
- const password=prompt('Mot de passe administrateur :');if(!password)return false;
- const {data,error}=await supabase.auth.signInWithPassword({email,password});if(error){alert('Connexion refusée : '+error.message);return false;}
- adminSession=data.session;await loadCloudDocs();document.querySelectorAll('[data-cloud-id]').forEach(el=>{const docId=el.dataset.cloudId;});alert('Session administrateur ouverte. Tu peux ajouter des PDF. Pour supprimer, le bouton apparaît sur les documents chargés après connexion.');return true;
-}
-async function deleteCloudDoc(doc){if(!adminSession)return;if(!confirm(`Supprimer « ${doc.title} » ?`))return;
- const {error:storageError}=await supabase.storage.from(SUPABASE_BUCKET).remove([doc.storage_path]);
- const {error:dbError}=await supabase.from('portfolio_documents').delete().eq('id',doc.id);
- if(storageError||dbError){alert('Erreur de suppression : '+(storageError||dbError).message);return;}
- document.querySelector(`[data-cloud-id="${CSS.escape(doc.id)}"]`)?.remove();alert('PDF supprimé.');
-}
-async function uploadToCloud(file){
- if(!supabase||!adminSession){alert('Connexion admin requise.');return;}
- const title=prompt('Titre du document :',file.name.replace(/\.pdf$/i,''));if(title===null)return;
- const description=prompt('Description (facultatif) :','Document ajouté au portfolio.')||'';
- const category=prompt('Catégorie (organisation / recherche / orientation / projet) :','projet')||'projet';
- const path=`${Date.now()}-${crypto.randomUUID()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,'_')}`;
- const {error:uploadError}=await supabase.storage.from(SUPABASE_BUCKET).upload(path,file,{contentType:'application/pdf',upsert:false});
- if(uploadError){alert('Upload échoué : '+uploadError.message);return;}
- const {data:urlData}=supabase.storage.from(SUPABASE_BUCKET).getPublicUrl(path);
- const {data,error}=await supabase.from('portfolio_documents').insert({title,description,category,file_name:file.name,storage_path:path,public_url:urlData.publicUrl}).select().single();
- if(error){await supabase.storage.from(SUPABASE_BUCKET).remove([path]);alert('Enregistrement DB échoué : '+error.message);return;}
- addCloudCard(data);alert('PDF ajouté au portfolio en ligne !');
-}
-pdfInput.addEventListener('change',async()=>{const files=Array.from(pdfInput.files||[]);for(const file of files){if(file.type!=='application/pdf'){alert(`${file.name} n'est pas un PDF.`);continue;}if(supabase&&adminSession){await uploadToCloud(file);}else{fileMap.set(file.name,URL.createObjectURL(file));let card=document.querySelector(`[data-doc="${CSS.escape(file.name)}"]`);if(card){card.querySelector('.open-doc').textContent='Consulter ↗'}else{const cardEl=document.createElement('article');cardEl.className='activity reveal shown';cardEl.dataset.category='projet';cardEl.dataset.doc=file.name;cardEl.dataset.title=file.name.replace(/\.pdf$/i,'');cardEl.innerHTML=`<div class="card-top"><span class="card-number">LOCAL</span><span class="card-type">DOCUMENT PDF</span><div class="doc-graphic"><span>PDF</span><i>▤</i></div></div><div class="card-content"><h3>${safeText(file.name)}</h3><p>Document temporaire dans ce navigateur.</p><div class="card-bottom"><span class="category">Document personnel</span><button class="open-doc">Consulter <b>↗</b></button></div></div>`;cardEl.querySelector('.open-doc').onclick=()=>showPdf(file.name,file.name);document.querySelector('#cards').prepend(cardEl)}}}pdfInput.value='';});
-// Upload control requires real Supabase Auth when configured; local preview remains available without it.
-document.querySelector('.upload-btn').addEventListener('click',async e=>{e.preventDefault();if(cloudReady&&supabase){const ok=await adminLogin();if(ok)pdfInput.click();}else{alert('Upload permanent non configuré. Les PDFs locaux restent temporaires. Configure Supabase via README_SETUP_SUPABASE.txt.');}});
-loadCloudDocs();
+pdfInput.addEventListener('change',()=>{Array.from(pdfInput.files).forEach(file=>{fileMap.set(file.name,URL.createObjectURL(file));let card=document.querySelector(`[data-doc="${CSS.escape(file.name)}"]`);if(card){card.querySelector('.open-doc').textContent='Consulter ↗'}else{const cardEl=document.createElement('article');cardEl.className='activity reveal shown';cardEl.dataset.category='projet';cardEl.dataset.doc=file.name;cardEl.dataset.title=file.name.replace(/\.pdf$/i,'');cardEl.innerHTML=`<div class="card-top"><span class="card-number">AJOUTÉ</span><span class="card-type">DOCUMENT PDF</span><div class="doc-graphic"><span>PDF</span><i>▤</i></div></div><div class="card-content"><h3>${file.name.replace(/</g,'&lt;')}</h3><p>Document ajouté depuis votre ordinateur, prêt à être consulté.</p><div class="card-bottom"><span class="category">Document personnel</span><button class="open-doc">Consulter <b>↗</b></button></div></div>`;cardEl.querySelector('.open-doc').onclick=()=>showPdf(file.name,file.name);document.querySelector('#cards').prepend(cardEl)} });pdfInput.value=''});
+// Simple password gate for the PDF upload button (front-end only; not secure storage/authentication)
+const UPLOAD_PASSWORD='PortfolioAziz2026!';
+let uploadUnlocked=false;
+document.querySelector('#pickPdf').onclick=()=>{
+ if(!uploadUnlocked){
+  const entered=prompt('Accès administrateur — entrez le mot de passe pour ajouter des PDF :');
+  if(entered!==UPLOAD_PASSWORD){alert('Mot de passe incorrect.');return;}
+  uploadUnlocked=true;
+ }
+ pdfInput.click();
+};
