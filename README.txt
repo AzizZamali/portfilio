@@ -32,3 +32,6 @@ Deployment:
 4. Confirm the PDFs load after deployment.
 
 Three.js is imported from a CDN, so the 3D visual needs internet access.
+
+UPLOAD PASSWORD (simple front-end gate): PortfolioAziz2026!
+You can change it in script.js by editing UPLOAD_PASSWORD. This is only a casual gate: because the site is static, visitors can inspect the JavaScript and discover it. For real security, use server-side authentication and storage.

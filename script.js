@@ -47,4 +47,14 @@ function closeModal(){modal.classList.remove('open');document.body.style.overflo
 document.querySelector('#closeModal').onclick=closeModal;modal.addEventListener('click',e=>{if(e.target===modal)closeModal()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 const pdfInput=document.querySelector('#pdfUpload');
 pdfInput.addEventListener('change',()=>{Array.from(pdfInput.files).forEach(file=>{fileMap.set(file.name,URL.createObjectURL(file));let card=document.querySelector(`[data-doc="${CSS.escape(file.name)}"]`);if(card){card.querySelector('.open-doc').textContent='Consulter ↗'}else{const cardEl=document.createElement('article');cardEl.className='activity reveal shown';cardEl.dataset.category='projet';cardEl.dataset.doc=file.name;cardEl.dataset.title=file.name.replace(/\.pdf$/i,'');cardEl.innerHTML=`<div class="card-top"><span class="card-number">AJOUTÉ</span><span class="card-type">DOCUMENT PDF</span><div class="doc-graphic"><span>PDF</span><i>▤</i></div></div><div class="card-content"><h3>${file.name.replace(/</g,'&lt;')}</h3><p>Document ajouté depuis votre ordinateur, prêt à être consulté.</p><div class="card-bottom"><span class="category">Document personnel</span><button class="open-doc">Consulter <b>↗</b></button></div></div>`;cardEl.querySelector('.open-doc').onclick=()=>showPdf(file.name,file.name);document.querySelector('#cards').prepend(cardEl)} });pdfInput.value=''});
-document.querySelector('#pickPdf').onclick=()=>pdfInput.click();
+// Simple password gate for the PDF upload button (front-end only; not secure storage/authentication)
+const UPLOAD_PASSWORD='PortfolioAziz2026!';
+let uploadUnlocked=false;
+document.querySelector('#pickPdf').onclick=()=>{
+ if(!uploadUnlocked){
+  const entered=prompt('Accès administrateur — entrez le mot de passe pour ajouter des PDF :');
+  if(entered!==UPLOAD_PASSWORD){alert('Mot de passe incorrect.');return;}
+  uploadUnlocked=true;
+ }
+ pdfInput.click();
+};
