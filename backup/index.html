@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b18">
+<meta name="description" content="Portfolio Study Skills de Mohamed Aziz Zamali — activités, compétences et parcours d'apprentissage.">
+<title>Study Skills | Aziz Zamali</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="grain"></div>
+<header class="topbar">
+ <nav class="nav shell">
+  <a class="logo" href="#home"><span class="logo-glyph">S<span>.</span></span><span>STUDY<span class="cyan">SKILLS</span></span></a>
+  <button class="hamburger" id="hamburger" aria-label="Menu">☰</button>
+  <div class="navlinks" id="navlinks"><a href="#home" class="active">Accueil</a><a href="#activities">Activités</a><a href="#journey">Parcours</a><a href="#skills">Compétences</a><a href="#about">À propos</a></div>
+  <button id="theme" class="theme" title="Changer de thème">☼ <span class="switch"><i></i></span></button>
+ </nav>
+</header>
+<main>
+<section class="hero shell" id="home">
+ <div class="hero-copy reveal">
+  <div class="pill"><span class="live"></span> PORTFOLIO NUMÉRIQUE · L1 TI5</div>
+  <div class="micro">STUDY SKILLS / LEARNING ARCHIVE</div>
+  <h1>My learning<br><span class="gradient">journey.</span></h1>
+  <p class="hero-sub">Un espace pour apprendre, évoluer et garder une trace.</p>
+  <p class="hero-desc">Bienvenue dans mon portfolio Study Skills. Découvrez mes activités, mes expériences, les compétences développées et mon évolution tout au long du semestre.</p>
+  <div class="hero-actions"><a class="btn main-btn" href="#activities">Explorer les activités <span>↗</span></a><a class="btn outline" href="#about">À propos de moi</a></div>
+  <div class="hero-meta"><span>01 <small>SEMESTRE</small></span><span class="meta-line"></span><span>10 <small>DOCUMENTS À EXPLORER</small></span></div>
+ </div>
+ <div class="scene-wrap">
+  <div class="scene-badge badge-a"><span class="badge-icon">✦</span><span>Learning mode<br><b>Always on</b></span></div>
+  <div id="three-scene" aria-label="Illustration 3D interactive d'un livre numérique"></div>
+  <div class="scene-badge badge-b"><span class="badge-icon">⌁</span><span>Knowledge<br><b>In progress</b></span></div>
+  <div class="scene-label">INTERACTIVE LEARNING SPACE <span>●</span></div>
+ </div>
+</section>
+<section class="quick shell reveal">
+ <a href="#activities" class="quick-tile"><span class="tile-icon">▤</span><span><b>Activités</b><small>Documents & travaux</small></span><span class="tile-arrow">↗</span></a>
+ <a href="#journey" class="quick-tile"><span class="tile-icon">⌁</span><span><b>Parcours</b><small>Étapes du semestre</small></span><span class="tile-arrow">↗</span></a>
+ <a href="#skills" class="quick-tile"><span class="tile-icon">✧</span><span><b>Compétences</b><small>Acquis & méthodes</small></span><span class="tile-arrow">↗</span></a>
+ <a href="#about" class="quick-tile"><span class="tile-icon">◉</span><span><b>Profil</b><small>Qui suis-je ?</small></span><span class="tile-arrow">↗</span></a>
+</section>
+<section class="section shell" id="activities">
+ <div class="section-heading reveal"><div><div class="overline"><i></i> DOCUMENTS & TRAVAUX</div><h2>Mes <span class="gradient">activités</span></h2><p class="section-desc">Retrouvez les activités réalisées durant le cours Study Skills. Sélectionnez une carte pour consulter le document associé.</p></div><div class="count"><strong>10</strong><small>ACTIVITÉS</small></div></div>
+ <div class="activity-controls reveal"><div class="filters"><button class="filter active" data-filter="all">Tout afficher</button><button class="filter" data-filter="organisation">Organisation</button><button class="filter" data-filter="recherche">Recherche</button><button class="filter" data-filter="orientation">Orientation</button><button class="filter" data-filter="projet">Projet</button></div><label class="upload-btn">＋ Ajouter mes PDF<input type="file" id="pdfUpload" accept="application/pdf" multiple hidden></label></div>
+ <div class="cards" id="cards">
+  <article class="activity reveal" data-category="orientation" data-doc="Activite1EtudedecasAzizZamali.pdf" data-title="Étude de cas"><div class="card-top"><span class="card-number">ACT. 01</span><span class="card-type">ÉTUDE / ANALYSE</span><div class="doc-graphic"><span>PDF</span><i>▤</i></div></div><div class="card-content"><h3>Étude de cas</h3><p>Une activité d'analyse et de réflexion autour d'une situation proposée.</p><div class="card-bottom"><span class="category">Orientation & réflexion</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="organisation" data-doc="Activite2Defi7joursAzizZamali.pdf" data-title="Défi 7 jours"><div class="card-top aqua"><span class="card-number">ACT. 02</span><span class="card-type">DÉFI / HABITUDES</span><div class="doc-graphic"><span>PDF</span><i>◷</i></div></div><div class="card-content"><h3>Défi 7 jours</h3><p>Un défi personnel pour expérimenter une habitude et observer ses effets.</p><div class="card-bottom"><span class="category">Organisation personnelle</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="projet" data-doc="Activité ST4.pdf" data-title="Activité ST4"><div class="card-top purple"><span class="card-number">ST. 04</span><span class="card-type">ACTIVITÉ / PROJET</span><div class="doc-graphic"><span>PDF</span><i>✧</i></div></div><div class="card-content"><h3>Activité ST4</h3><p>Document de travail associé à la quatrième séquence de Study Skills.</p><div class="card-bottom"><span class="category">Activité de cours</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="orientation" data-doc="decouverteIsetRades.pdf" data-title="Découverte de l'ISET Radès"><div class="card-top blue"><span class="card-number">ACT. 04</span><span class="card-type">DÉCOUVERTE / CAMPUS</span><div class="doc-graphic"><span>PDF</span><i>⌂</i></div></div><div class="card-content"><h3>Découverte de l'ISET Radès</h3><p>Découverte de l'établissement, de son environnement et de la vie universitaire.</p><div class="card-bottom"><span class="category">Orientation universitaire</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="projet" data-doc="Portfolio ST1 .pdf" data-title="Portfolio ST1"><div class="card-top pink"><span class="card-number">ST. 01</span><span class="card-type">PORTFOLIO / PRÉSENTATION</span><div class="doc-graphic"><span>PDF</span><i>▣</i></div></div><div class="card-content"><h3>Portfolio ST1</h3><p>Un premier travail de présentation et de construction de portfolio.</p><div class="card-bottom"><span class="category">Présentation & portfolio</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="projet" data-doc="SOFTWARE DEVELOPMENT (Soft Dev).pdf" data-title="Software Development"><div class="card-top orange"><span class="card-number">PROJET</span><span class="card-type">SOFTWARE / PARCOURS</span><div class="doc-graphic"><span>PDF</span><i>⌘</i></div></div><div class="card-content"><h3>Software Development</h3><p>Exploration du parcours et des éléments du programme Software Development.</p><div class="card-bottom"><span class="category">Projet & développement</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="organisation" data-doc="ST2GestionTemps.pdf" data-title="Gestion du temps"><div class="card-top green"><span class="card-number">ST. 02</span><span class="card-type">TIME MANAGEMENT</span><div class="doc-graphic"><span>PDF</span><i>◴</i></div></div><div class="card-content"><h3>Gestion du temps</h3><p>Activité consacrée à l'organisation, aux priorités et à la gestion du temps.</p><div class="card-bottom"><span class="category">Organisation personnelle</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="recherche" data-doc="ST3_1 Recherche d'informations.pdf" data-title="Recherche d'informations"><div class="card-top cyan"><span class="card-number">ST. 03</span><span class="card-type">RESEARCH / SOURCES</span><div class="doc-graphic"><span>PDF</span><i>⌕</i></div></div><div class="card-content"><h3>Recherche d'informations</h3><p>Formuler une question, trouver des sources fiables, les comparer et restituer les résultats.</p><div class="card-bottom"><span class="category">Recherche & information</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="projet" data-doc="Charte de l’autonomie étudiante vécue.png" data-title="Charte de l’autonomie étudiante vécue"><div class="card-top cyan" style="background-image: linear-gradient(rgba(7, 11, 24, 0.55), rgba(7, 11, 24, 0.55)), url('documents/Charte de l’autonomie étudiante vécue.png'); background-size: cover; background-position: center;"><span class="card-number">PROJET</span><span class="card-type">AUTONOMIE / CHARTE</span><div class="doc-graphic"><span>PNG</span><i>✦</i></div></div><div class="card-content"><h3>Charte de l’autonomie étudiante vécue</h3><p>Engagements et les 5 réflexes clés pour réussir sa 1ère année universitaire en autonomie.</p><div class="card-bottom"><span class="category">Projet & autonomie</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+  <article class="activity reveal" data-category="organisation" data-doc="Matrice_Eisenhower.jpeg" data-title="La matrice d'Eisenhower"><div class="card-top green" style="background-image: linear-gradient(rgba(7, 11, 24, 0.55), rgba(7, 11, 24, 0.55)), url('documents/Matrice_Eisenhower.jpeg'); background-size: cover; background-position: center;"><span class="card-number">ST. 02</span><span class="card-type">PRIORISATION / MATRICE</span><div class="doc-graphic"><span>JPG</span><i>◴</i></div></div><div class="card-content"><h3>La matrice d'Eisenhower</h3><p>Classement des tâches d'une semaine chargée selon l'urgence et l'importance.</p><div class="card-bottom"><span class="category">Organisation personnelle</span><button class="open-doc">Consulter <b>↗</b></button></div></div></article>
+ </div>
+ <p class="helper">Les cartes sont prêtes. Place les fichiers PDF dans le dossier <code>documents/</code> avec les noms indiqués dans le fichier README, ou utilise « Ajouter mes PDF » pour les ouvrir temporairement depuis ton ordinateur.</p>
+</section>
+<section class="section shell" id="journey">
+ <div class="section-heading reveal"><div><div class="overline"><i></i> PROGRESSION</div><h2>Learning <span class="gradient">journey</span></h2><p class="section-desc">Un parcours qui évolue à travers les activités, la réflexion et la pratique.</p></div></div>
+ <div class="timeline reveal"><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">ÉTAPE 01</div><h3>Découvrir & s'adapter</h3><p>Explorer l'environnement universitaire, comprendre les attentes et commencer à construire ses repères.</p></div><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">ÉTAPE 02</div><h3>Organiser son travail</h3><p>Expérimenter des méthodes de gestion du temps et des habitudes d'apprentissage.</p></div><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">ÉTAPE 03</div><h3>Rechercher & analyser</h3><p>Développer une démarche de recherche, sélectionner des sources et comparer les informations.</p></div><div class="timeline-item"><span class="timeline-dot"></span><div class="timeline-date">ÉTAPE 04</div><h3>Construire & réfléchir</h3><p>Présenter ses travaux, observer ses progrès et identifier les prochaines compétences à développer.</p></div></div>
+</section>
+<section class="section shell" id="skills">
+ <div class="section-heading reveal"><div><div class="overline"><i></i> ACQUIS DU SEMESTRE</div><h2>Compétences en <span class="gradient">évolution</span></h2><p class="section-desc">Les méthodes et compétences travaillées au fil des activités.</p></div></div>
+ <div class="skills"><div class="skill"><div class="skill-symbol">⌕</div><h3>Recherche d'information</h3><p>Formuler une question, utiliser des mots-clés et identifier des sources pertinentes.</p></div><div class="skill"><div class="skill-symbol">◷</div><h3>Gestion du temps</h3><p>Planifier les tâches, gérer les priorités et organiser son travail.</p></div><div class="skill"><div class="skill-symbol">◎</div><h3>Autonomie</h3><p>Prendre des initiatives, expérimenter et réfléchir à ses méthodes d'apprentissage.</p></div><div class="skill"><div class="skill-symbol">✧</div><h3>Communication</h3><p>Présenter des idées et partager des résultats de manière structurée.</p></div></div>
+</section>
+<section class="section shell" id="about">
+ <div class="about-panel reveal"><div class="about-left"><div class="overline"><i></i> À PROPOS</div><h2>Hi, I'm <span class="gradient">Aziz.</span></h2><p>Mohamed Aziz Zamali — étudiant en première année Technologies de l'Informatique à l'ISET Radès.</p><p>Ce portfolio rassemble les activités de Study Skills et retrace mon parcours d'apprentissage. Il reflète les efforts réalisés, les méthodes découvertes et les compétences que je continue à développer.</p><div class="about-tags"><span>Étudiant L1 TI</span><span>Curieux</span><span>En progression</span></div></div><div class="about-orb"><div class="orb-inner">AZ<span>✦</span></div><div class="orb-ring"></div><div class="orb-ring r2"></div></div></div>
+</section>
+<section class="section shell" id="reflection">
+ <div class="reflection reveal"><div class="overline"><i></i> BILAN PERSONNEL</div><h2>Learn. Reflect. <span class="gradient">Grow.</span></h2><p>Chaque activité est une occasion de mieux me connaître, d'améliorer ma façon de travailler et de développer de nouvelles compétences. Ce portfolio représente une étape de mon parcours — et un point de départ pour la suite.</p><div class="reflection-line"></div><span class="reflection-foot">MY SEMESTER · MY PROGRESS · MY NEXT STEP</span></div>
+</section>
+</main>
+<footer class="footer shell"><a class="logo" href="#home"><span class="logo-glyph">S<span>.</span></span><span>STUDY<span class="cyan">SKILLS</span></span></a><span>Portfolio numérique · Mohamed Aziz Zamali</span><a href="#home">Retour en haut ↑</a></footer>
+<div class="pdf-modal" id="pdfModal"><div class="modal-box"><div class="modal-head"><div><span class="overline"><i></i> DOCUMENT</span><h3 id="modalTitle">PDF</h3></div><div class="modal-actions"><a id="downloadLink" class="btn mini" download>Télécharger ↓</a><button id="closeModal" class="close">×</button></div></div><div class="pdf-stage"><iframe id="pdfFrame" title="Aperçu PDF"></iframe><div id="missing" class="missing"><div class="missing-icon">▤</div><h3>Document PDF non ajouté</h3><p>Ajoute ce fichier dans le dossier <code>documents/</code> puis republie le site, ou importe-le avec le bouton de la page.</p><button id="pickPdf" class="btn main-btn">Choisir un PDF</button></div></div></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script type="module" src="script.js"></script>
+</body>
+</html>
