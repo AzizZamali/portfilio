@@ -157,3 +157,15 @@ a,button{ -webkit-tap-highlight-color:transparent}
  html{scroll-behavior:auto}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* 3D EXPERIENCE UPGRADE — luminous portal composition */
+.scene-wrap{height:570px;perspective:1000px;isolation:isolate}
+#three-scene{position:relative;transform-style:preserve-3d}
+#three-scene:before{content:"";position:absolute;inset:12% 7%;border-radius:50%;background:radial-gradient(ellipse,rgba(65,91,255,.2),rgba(30,224,216,.07) 40%,transparent 70%);filter:blur(24px);pointer-events:none}
+#three-scene canvas{position:relative;z-index:1;filter:drop-shadow(0 0 20px rgba(63,112,255,.15))}
+.scene-badge{z-index:3;backdrop-filter:blur(16px);border:1px solid rgba(111,148,255,.2);box-shadow:0 0 28px rgba(43,91,255,.12),inset 0 0 18px rgba(77,130,255,.04)}
+.badge-a{left:0;top:65px;animation:floatBadge 5s ease-in-out infinite}
+.badge-b{right:0;bottom:80px;animation:floatBadge 6s ease-in-out infinite reverse}
+.scene-label{z-index:3}
+@keyframes floatBadge{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media(max-width:650px){.scene-wrap{height:340px}#three-scene:before{inset:8% 2%}.badge-a{top:18px}.badge-b{bottom:45px}}
